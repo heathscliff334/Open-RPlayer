@@ -1,0 +1,33 @@
+[package]
+name = "open-rplayer"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+async-channel = "2"
+url = "2"
+gpui = "=0.3.0"
+# shortcut: runtime_shaders compiles Metal shaders at launch so the full Metal toolchain is not needed; drop it for faster startup once `xcodebuild -downloadComponent MetalToolchain` is done.
+gpui_platform = { version = "=0.3.0", features = ["font-kit", "runtime_shaders"] }
+gpui-component = "=1.1.0"
+gpui-kit-assets = { version = "=1.1.0", features = ["bundled"] }
+image = { version = "0.25", default-features = false }
+libmpv2 = "7"
+libmpv2-sys = "4"
+serde_json = "1"
+minisign-verify = "0.3.2"
+
+# Debug builds of GPUI are too slow to judge playback.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[build-dependencies]
+embed-resource = "3"
+
+[dev-dependencies]
+gpui = { version = "=0.3.0", features = ["test-support"] }
