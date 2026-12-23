@@ -1,0 +1,111 @@
+# A tag such as v1.2.3 builds both installers and publishes them as a release.
+# Running it by hand builds them without publishing anything.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # libmpv for Windows, pinned. Old builds stay available on SourceForge.
+  MPV_PACKAGE: mpv-dev-x86_64-20261108-git-55d3feb45c.7z
+  MPV_SHA256: 7c147cb7ceaba717414e782ef4398de728f679db6e86daaa8aeb175670cb7994
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install mpv
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked
+      - run: sh scripts/bundle-macos.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: target/release/*.dmg
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    env:
+      MPV_DIR: ${{ github.workspace }}\mpv
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get libmpv
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 --output mpv.7z "https://sourceforge.net/projects/mpv-player-windows/files/libmpv/$env:MPV_PACKAGE/download"
+          if ((Get-FileHash mpv.7z -Algorithm SHA256).Hash -ne $env:MPV_SHA256) { throw 'libmpv does not match its checksum' }
+          7z x mpv.7z "-o$env:MPV_DIR" | Out-Null
+          curl.exe --fail --location --retry 3 --output "$env:MPV_DIR\LICENSE.GPL" https://raw.githubusercontent.com/mpv-player/mpv/master/LICENSE.GPL
+          # An import library for the MSVC linker, made from what the DLL exports.
+          $tools = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find 'VC\Tools\MSVC\**\bin\Hostx64\x64' | Select-Object -First 1
+          $names = & "$tools\dumpbin.exe" /exports "$env:MPV_DIR\libmpv-2.dll" | ForEach-Object { if ($_ -match '^\s+\d+\s+[0-9A-F]+\s+[0-9A-F]+\s+(mpv_\w+)') { $Matches[1] } }
+          if (-not $names) { throw 'found no mpv functions in libmpv-2.dll' }
+          @('LIBRARY libmpv-2.dll', 'EXPORTS') + $names | Set-Content "$env:MPV_DIR\mpv.def"
+          & "$tools\lib.exe" /def:"$env:MPV_DIR\mpv.def" /machine:x64 /out:"$env:MPV_DIR\mpv.lib"
+          if ($LASTEXITCODE) { throw 'lib.exe failed' }
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Test and build
+        shell: pwsh
+        env:
+          MPV_LIB_DIR: ${{ env.MPV_DIR }}
+          # The C runtime goes inside the program, so there is nothing else to install.
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          $env:PATH = "$env:MPV_DIR;$env:PATH"
+          cargo test --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo build --release --locked
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "/DMpvDir=$env:MPV_DIR" packaging\windows\installer.iss
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: target/release/*-setup.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      # An installed app compares its own version with the tag, so they must agree.
+      - name: Check the tag matches Cargo.toml
+        run: test "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)" = "$GITHUB_REF_NAME"
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Sign the installers
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+        run: |
+          brew install minisign
+          umask 077
+          printf '%s\n' "$MINISIGN_SECRET_KEY" > "$RUNNER_TEMP/minisign.key"
+          cd dist
+          for file in *.dmg *.exe; do
+            minisign -S -s "$RUNNER_TEMP/minisign.key" -t "file:$file" -m "$file" -x "$file.minisig"
+            minisign -V -p ../packaging/minisign.pub -m "$file" -x "$file.minisig"
+          done
+          rm "$RUNNER_TEMP/minisign.key"
+          shasum -a 256 *.dmg *.exe > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Open RPlayer $GITHUB_REF_NAME" \
+            --notes-file packaging/release-notes.md --generate-notes
