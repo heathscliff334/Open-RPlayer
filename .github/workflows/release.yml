@@ -14,6 +14,9 @@ env:
   # libmpv for Windows, pinned. Old builds stay available on SourceForge.
   MPV_PACKAGE: mpv-dev-x86_64-20261108-git-55d3feb45c.7z
   MPV_SHA256: 7c147cb7ceaba717414e782ef4398de728f679db6e86daaa8aeb175670cb7994
+  # The Vulkan loader libmpv needs, for PCs whose graphics driver did not bring one.
+  VULKAN_VERSION: 1.4.370.0
+  VULKAN_SHA256: c6da9e9a9cd77302e93fa4d1c5e1bbe7587abad80108d5dbebebe0d9ee9dd82f
 
 jobs:
   macos:
@@ -44,6 +47,9 @@ jobs:
           if ((Get-FileHash mpv.7z -Algorithm SHA256).Hash -ne $env:MPV_SHA256) { throw 'libmpv does not match its checksum' }
           7z x mpv.7z "-o$env:MPV_DIR" | Out-Null
           curl.exe --fail --location --retry 3 --output "$env:MPV_DIR\LICENSE.GPL" https://raw.githubusercontent.com/mpv-player/mpv/master/LICENSE.GPL
+          curl.exe --fail --location --retry 3 --output vulkan.zip "https://sdk.lunarg.com/sdk/download/$env:VULKAN_VERSION/windows/VulkanRT-X64-$env:VULKAN_VERSION-Components.zip"
+          if ((Get-FileHash vulkan.zip -Algorithm SHA256).Hash -ne $env:VULKAN_SHA256) { throw 'the Vulkan loader does not match its checksum' }
+          7z e vulkan.zip "-o$env:MPV_DIR" '*\x64\vulkan-1.dll' '*\VulkanRT-License.txt' | Out-Null
           # An import library for the MSVC linker, made from what the DLL exports.
           $tools = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find 'VC\Tools\MSVC\**\bin\Hostx64\x64' | Select-Object -First 1
           $names = & "$tools\dumpbin.exe" /exports "$env:MPV_DIR\libmpv-2.dll" | ForEach-Object { if ($_ -match '^\s+\d+\s+[0-9A-F]+\s+[0-9A-F]+\s+(mpv_\w+)') { $Matches[1] } }

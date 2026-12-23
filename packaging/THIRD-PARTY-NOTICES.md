@@ -11,6 +11,8 @@ are distributed under the GPL.
 - Windows: `libmpv-2.dll` from the mpv Windows builds at
   <https://sourceforge.net/projects/mpv-player-windows/files/libmpv/>, built with
   <https://github.com/shinchiro/mpv-winbuild-cmake>. mpv source: <https://github.com/mpv-player/mpv>.
+- Windows without a Vulkan loader of its own: `vulkan-1.dll` from the LunarG Vulkan runtime
+  (Apache 2.0, `VulkanRT-License.txt`), <https://github.com/KhronosGroup/Vulkan-Loader>.
 
 Source for Open RPlayer: <https://github.com/heathscliff334/Open-RPlayer>.
 The Rust crates it is built from are listed in `Cargo.lock` in that repository.

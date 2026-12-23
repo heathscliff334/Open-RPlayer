@@ -30,6 +30,9 @@ Name: "openwith"; Description: "Offer Open RPlayer in ""Open with"" for video an
 [Files]
 Source: "..\..\target\release\open-rplayer.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MpvDir}\libmpv-2.dll"; DestDir: "{app}"; Flags: ignoreversion
+; Only where Windows has none: a driver's own loader is newer and should be used.
+Source: "{#MpvDir}\vulkan-1.dll"; DestDir: "{app}"; Flags: ignoreversion; Check: not FileExists(ExpandConstant('{sys}\vulkan-1.dll'))
+Source: "{#MpvDir}\VulkanRT-License.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\..\LICENSE"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "{#MpvDir}\LICENSE.GPL"; DestDir: "{app}\licenses"; Flags: ignoreversion
