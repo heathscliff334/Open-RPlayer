@@ -4,6 +4,20 @@ A Rust rewrite of [Open MPlayer](https://github.com/heathscliff334/open-mplayer)
 built with [GPUI](https://gpui.rs), [GPUI Component](https://github.com/longbridge/gpui-kit) and
 [libmpv](https://mpv.io).
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/player.png" width="49%" alt="Playing a video, with the playback controls">
+  <img src="screenshots/speed-menu.png" width="49%" alt="Speed menu">
+</p>
+<p align="center">
+  <img src="screenshots/welcome.png" width="49%" alt="Start screen: drop a video file here">
+  <img src="screenshots/mini-window.png" width="49%" alt="Mini window with its controls">
+</p>
+
+<sub>Video shown: <a href="https://peach.blender.org">Big Buck Bunny</a> © 2008 Blender Foundation,
+<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</sub>
+
 ## Install
 
 Download from the [latest release](https://github.com/heathscliff334/Open-RPlayer/releases/latest).
