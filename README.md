@@ -2,9 +2,12 @@
 
 A Rust rewrite of [Open MPlayer](https://github.com/heathscliff334/open-mplayer) for macOS and Windows,
 built with [GPUI](https://gpui.rs), [GPUI Component](https://github.com/longbridge/gpui-kit) and
-[libmpv](https://mpv.io).
+[libmpv](https://mpv.io). There is also an [Android app](#android-app), built with Kotlin, Jetpack Compose and
+libmpv.
 
 ## Screenshots
+
+### macOS and Windows
 
 <p align="center">
   <img src="screenshots/player.png" width="49%" alt="Playing a video, with the playback controls">
@@ -13,6 +16,16 @@ built with [GPUI](https://gpui.rs), [GPUI Component](https://github.com/longbrid
 <p align="center">
   <img src="screenshots/welcome.png" width="49%" alt="Start screen: drop a video file here">
   <img src="screenshots/mini-window.png" width="49%" alt="Mini window with its controls">
+</p>
+
+### Android
+
+<p align="center">
+  <img src="screenshots/android-player.png" width="100%" alt="Playing a video on a phone held sideways">
+</p>
+<p align="center">
+  <img src="screenshots/android-home.png" width="40%" alt="Home screen: continue watching and recent files (sample data)">
+  <img src="screenshots/android-tracks.png" width="40%" alt="Choosing the speed, audio track and subtitles (sample data)">
 </p>
 
 <sub>Video shown: <a href="https://peach.blender.org">Big Buck Bunny</a> © 2008 Blender Foundation,
@@ -26,11 +39,12 @@ Download from the [latest release](https://github.com/heathscliff334/Open-RPlaye
   notarised, so the first time go to System Settings → Privacy & Security and press **Open Anyway**.
 - **Windows 10/11 x64:** run the `-setup.exe`. It is not code-signed; on the SmartScreen warning press
   **More info → Run anyway**.
+- **Android:** no download yet; [build it from source](#android-app).
 
-Nothing else needs installing. On start, an installed copy looks for a newer release and asks before
+Nothing else needs installing. On start, an installed desktop copy looks for a newer release and asks before
 updating (on macOS also: menu **Open RPlayer → Check for Updates...**).
 
-## Features
+## Features (macOS and Windows)
 
 - Plays what mpv plays (MKV, AVI, WebM, MP4, ...) directly, with no conversion step
 - Drag and drop, open file (Cmd/Ctrl+O), open HTTP/HTTPS URL (Cmd/Ctrl+U)
@@ -50,7 +64,26 @@ updating (on macOS also: menu **Open RPlayer → Check for Updates...**).
 | F | Full screen |
 | Esc | Close dialog, message or menu; leave full screen |
 
-## Build from source
+## Android app
+
+The app is in [open-rplayer-mobile](open-rplayer-mobile/README.md) and needs Android 8.0 or newer. It works,
+but is not released yet and has only been tried on one phone (Galaxy S22) and an emulator.
+
+- Plays files, HTTP/HTTPS addresses and videos opened from other apps, with hardware decoding
+- Choose the audio track, subtitles and speed (0.5× to 2×); load an external `.srt` or `.ass`
+- Drag sideways to seek, up/down on the left for brightness and on the right for volume; double-tap to
+  skip 10 seconds
+- Picture in picture, screen lock against accidental touches, rotation
+- Continue watching, with the same resume rules as the desktop app
+
+To build it (JDK 17+ and Android SDK platform 37), then install it on a connected phone:
+
+```bash
+cd open-rplayer-mobile
+./gradlew :app:installDebug
+```
+
+## Build from source (macOS and Windows)
 
 macOS:
 
@@ -65,7 +98,7 @@ steps (libmpv download, import library, build, installer).
 
 Test with `cargo test`.
 
-## Release a new version
+## Release a new desktop version
 
 ```bash
 # 1. set the new version in Cargo.toml, then
@@ -83,6 +116,7 @@ secret. **Keep a backup of it:** without it, installed copies cannot be updated 
 
 ## Not done yet
 
+- An Android release to download
 - The mini window is drawn by this app, not macOS's Picture-in-Picture, so it does not snap to
   screen corners
 - The Open dialog is not limited to media files
@@ -95,5 +129,5 @@ secret. **Keep a backup of it:** without it, installed copies cannot be updated 
 
 ## Licence
 
-MIT for this code. The installers also contain libmpv and FFmpeg, which are GPL, so the installers
-as a whole are under the GPL; see [the notices](packaging/THIRD-PARTY-NOTICES.md).
+MIT for this code. The installers and the Android app also contain libmpv and FFmpeg, which are GPL, so
+the built packages as a whole are under the GPL; see [the notices](packaging/THIRD-PARTY-NOTICES.md).
