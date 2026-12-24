@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="18%" r="90%">
+      <stop offset="0%" stop-color="#25211F"/>
+      <stop offset="100%" stop-color="#111010"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.24)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.05)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+    </linearGradient>
+    <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="82" y1="55" x2="82" y2="201">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="67" y1="70" x2="191" y2="106">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="82" y1="106" x2="188" y2="192">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <filter id="dock-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.34"/>
+    </filter>
+    <filter id="mark-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- macOS HIG icon container (824x824 centered in 1024x1024) -->
+  <g filter="url(#dock-shadow)">
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+    <rect x="102.5" y="102.5" width="819" height="819" rx="182.5" fill="none" stroke="url(#rim)" stroke-width="5"/>
+  </g>
+
+  <!-- Ribbon R (Rust Ember) -->
+  <g transform="translate(512 512) scale(3.4333333) translate(-128 -128)" filter="url(#mark-shadow)">
+    <line x1="94" y1="132" x2="176" y2="188" stroke="url(#leg)" stroke-width="30" stroke-linecap="round"/>
+    <line x1="176" y1="106" x2="90" y2="139" stroke="url(#leg)" stroke-width="28" stroke-linecap="round"/>
+    <rect x="67" y="55" width="30" height="146" rx="15" fill="url(#stem)"/>
+    <line x1="82" y1="70" x2="176" y2="106" stroke="url(#top)" stroke-width="30" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Open RPlayer</string>
+
+    <!-- Home screen -->
+    <string name="section_continue_watching">Continue Watching</string>
+    <string name="section_recent_files">Recent Files</string>
+    <string name="action_open_file">Open File</string>
+    <string name="action_open_url">Open URL</string>
+    <string name="cd_search">Search recent files</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_close_search">Close search</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="search_placeholder">Search recent files</string>
+    <string name="search_no_results">No matching videos</string>
+    <string name="empty_title">No recent videos</string>
+    <string name="empty_body">Open a local file or paste a stream URL to start watching.</string>
+    <string name="time_left_format">%1$s left</string>
+    <string name="age_just_now">Just now</string>
+    <string name="age_minutes_ago">%1$d min ago</string>
+    <string name="age_hours_ago">%1$dh ago</string>
+    <string name="age_yesterday">Yesterday</string>
+    <string name="age_days_ago">%1$d days ago</string>
+    <string name="action_remove_recent">Remove from history</string>
+    <string name="cd_resume_video">Resume %1$s</string>
+
+    <!-- Open URL dialog -->
+    <string name="dialog_open_url_title">Open URL</string>
+    <string name="dialog_open_url_placeholder">https://example.com/video.mp4</string>
+    <string name="dialog_open_url_error">Enter a valid http:// or https:// video URL.</string>
+    <string name="action_play">Play</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Settings sheet -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_clear_history">Clear history</string>
+    <string name="settings_clear_history_subtitle">Remove all recent videos and saved positions</string>
+    <string name="settings_confirm_clear_title">Clear watch history?</string>
+    <string name="settings_confirm_clear_body">All recent videos and resume positions will be removed from this device.</string>
+    <string name="action_clear">Clear</string>
+    <string name="settings_version_label">Version</string>
+    <string name="settings_licences_label">LICENCES</string>
+    <string name="settings_licences_body">App code is licensed under MIT. libmpv and FFmpeg are licensed under GPL, so the packaged app is distributed under GPL-3.0-or-later.\n\nSource: https://github.com/heathscliff334/Open-RPlayer</string>
+
+    <!-- Player overlay -->
+    <string name="cd_back">Back</string>
+    <string name="cd_lock">Lock controls</string>
+    <string name="cd_unlock">Unlock controls</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="cd_fit_video">Fit video to screen</string>
+    <string name="cd_fill_video">Fill screen</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_skip_back_10">Skip back 10 seconds</string>
+    <string name="cd_skip_forward_10">Skip forward 10 seconds</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_replay">Replay</string>
+    <string name="cd_subtitles">Subtitles</string>
+    <string name="cd_audio_track">Audio track</string>
+    <string name="cd_pip">Enter Picture-in-Picture</string>
+    <string name="cd_rotate">Rotate screen</string>
+    <string name="cd_speed">Playback speed %1$s</string>
+    <string name="cd_scrubber">Playback position</string>
+    <string name="scrubber_state_desc">%1$s of %2$s</string>
+    <string name="badge_live">LIVE</string>
+    <string name="skip_minus_10">-10s</string>
+    <string name="skip_plus_10">+10s</string>
+    <string name="playback_error_title">Can\'t play video</string>
+    <string name="playback_error_generic">Something went wrong while playing this video.</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_replay">Replay</string>
+    <string name="loading_label">Loading…</string>
+    <string name="cd_brightness">Brightness</string>
+    <string name="cd_volume">Volume</string>
+    <string name="percent_format">%1$d%%</string>
+
+    <!-- Tracks & Speed sheet -->
+    <string name="sheet_speed_header">PLAYBACK SPEED</string>
+    <string name="sheet_audio_header">AUDIO TRACK</string>
+    <string name="sheet_subtitles_header">SUBTITLES</string>
+    <string name="sheet_no_audio_tracks">No audio tracks available</string>
+    <string name="sheet_off">Off</string>
+    <string name="sheet_load_external_sub">+ Load external .srt / .ass</string>
+</resources>

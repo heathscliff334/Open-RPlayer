@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!-- Stands in for another app's files, so content:// goes the whole way through ContentResolver. -->
+        <provider
+            android:name="dev.openrplayer.mobile.player.TestProvider"
+            android:authorities="dev.openrplayer.mobile.player.test.files"
+            android:exported="false" />
+    </application>
+</manifest>

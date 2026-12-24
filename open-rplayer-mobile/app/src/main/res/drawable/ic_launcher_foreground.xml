@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <!-- Scaled inside the 66dp adaptive icon safe zone (centered at 128,128). -->
+    <group
+        android:pivotX="128"
+        android:pivotY="128"
+        android:scaleX="0.62"
+        android:scaleY="0.62">
+        <!-- Lower diagonal leg -->
+        <path
+            android:pathData="M94,132L176,188"
+            android:strokeWidth="30"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="82"
+                    android:startY="106"
+                    android:endX="188"
+                    android:endY="192">
+                    <item android:offset="0" android:color="#FFEA580C" />
+                    <item android:offset="1" android:color="#FFF97316" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Middle crossbar leg -->
+        <path
+            android:pathData="M176,106L90,139"
+            android:strokeWidth="28"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="82"
+                    android:startY="106"
+                    android:endX="188"
+                    android:endY="192">
+                    <item android:offset="0" android:color="#FFEA580C" />
+                    <item android:offset="1" android:color="#FFF97316" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Vertical white stem -->
+        <path
+            android:pathData="M82,55L82,55A15,15 0,0 1,97 70L97,186A15,15 0,0 1,82 201L82,201A15,15 0,0 1,67 186L67,70A15,15 0,0 1,82 55z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="82"
+                    android:startY="55"
+                    android:endX="82"
+                    android:endY="201">
+                    <item android:offset="0" android:color="#FFFFFFFF" />
+                    <item android:offset="1" android:color="#FFD4D4D8" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Top amber ribbon -->
+        <path
+            android:pathData="M82,70L176,106"
+            android:strokeWidth="30"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="67"
+                    android:startY="70"
+                    android:endX="191"
+                    android:endY="106">
+                    <item android:offset="0" android:color="#FFFBBF24" />
+                    <item android:offset="1" android:color="#FFF97316" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

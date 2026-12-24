@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Tilted phone body -->
+    <path
+        android:pathData="M10.2,4.2L19.8,13.8a1.8,1.8 0,0 1,0 2.55L16.35,19.8a1.8,1.8 0,0 1,-2.55 0L4.2,10.2a1.8,1.8 0,0 1,0 -2.55L7.65,4.2a1.8,1.8 0,0 1,2.55 0z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="round" />
+    <!-- Top-right rotate arc + arrowhead -->
+    <path
+        android:pathData="M14.2,3.4A8.6,8.6 0,0 1,20.8 10"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M13.5,3.3l2.6,-1.1 -0.6,2.8z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- Bottom-left rotate arc + arrowhead -->
+    <path
+        android:pathData="M9.8,20.6A8.6,8.6 0,0 1,3.2 14"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M10.5,20.7l-2.6,1.1 0.6,-2.8z"
+        android:fillColor="#FFFFFFFF" />
+</vector>
