@@ -39,6 +39,7 @@
     <string name="settings_confirm_clear_body">All recent videos and resume positions will be removed from this device.</string>
     <string name="action_clear">Clear</string>
     <string name="settings_version_label">Version</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
     <string name="settings_licences_label">LICENCES</string>
     <string name="settings_licences_body">App code is licensed under MIT. libmpv and FFmpeg are licensed under GPL, so the packaged app is distributed under GPL-3.0-or-later.\n\nSource: https://github.com/heathscliff334/Open-RPlayer</string>
 

@@ -1,7 +1,13 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// The upload key lives outside the repository.
+val keyFile = File(System.getProperty("user.home"), "Developments/keys/open-rplayer/key.properties")
+val key = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use(::load) }
 
 android {
     namespace = "dev.openrplayer.mobile"
@@ -10,9 +16,25 @@ android {
         applicationId = "com.laurenscodes.open_rplayer"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = 2
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    signingConfigs {
+        if (keyFile.exists()) {
+            create("release") {
+                storeFile = file(key.getProperty("storeFile"))
+                storePassword = key.getProperty("storePassword")
+                keyAlias = key.getProperty("keyAlias")
+                keyPassword = key.getProperty("keyPassword")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // Without the upload key the release stays unsigned, so it cannot be mistaken for a Play build.
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
     buildFeatures {
         compose = true

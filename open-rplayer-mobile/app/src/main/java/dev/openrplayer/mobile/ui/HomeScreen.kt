@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -909,6 +910,8 @@ private fun OpenUrlDialog(
     )
 }
 
+private const val PRIVACY_POLICY_URL = "https://laurenscodes.space/privacy-policy/open-rplayer"
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SettingsSheet(
@@ -1004,6 +1007,28 @@ private fun SettingsSheet(
                     fontSize = 13.sp,
                     style = TabularNumStyle,
                     color = OpenRPlayerColors.TextSecondary,
+                )
+            }
+
+            HorizontalDivider(
+                color = OpenRPlayerColors.BorderSubtle,
+                modifier = Modifier.padding(vertical = 10.dp),
+            )
+
+            val uriHandler = LocalUriHandler.current
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { runCatching { uriHandler.openUri(PRIVACY_POLICY_URL) } }
+                    .padding(horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_privacy_policy),
+                    fontSize = 14.sp,
+                    color = OpenRPlayerColors.TextPrimary,
                 )
             }
 
