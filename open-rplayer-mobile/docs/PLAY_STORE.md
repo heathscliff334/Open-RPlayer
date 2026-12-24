@@ -63,5 +63,4 @@ Open RPlayer does not provide any videos. It plays files and addresses that you 
 - Internal testing: `2 (0.1.0)` published, testers "Tombolo testers".
 - Closed testing - Alpha: all countries, same tester list, release `2 (0.1.0)` saved.
 - Store listing, store settings and all App content declarations filled. Not submitted: "Submit 15 changes for review" in Publishing overview.
-- Before submitting: commit and push these sources, so the public repo matches the binary (GPL).
 - Production access needs 12 testers opted in for 14 days.
