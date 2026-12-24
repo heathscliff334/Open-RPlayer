@@ -39,7 +39,7 @@ Download from the [latest release](https://github.com/heathscliff334/Open-RPlaye
   notarised, so the first time go to System Settings → Privacy & Security and press **Open Anyway**.
 - **Windows 10/11 x64:** run the `-setup.exe`. It is not code-signed; on the SmartScreen warning press
   **More info → Run anyway**.
-- **Android:** no download yet; [build it from source](#android-app).
+- **Android:** coming to Google Play. Until then, [build it from source](#android-app).
 
 Nothing else needs installing. On start, an installed desktop copy looks for a newer release and asks before
 updating (on macOS also: menu **Open RPlayer → Check for Updates...**).
@@ -66,8 +66,8 @@ updating (on macOS also: menu **Open RPlayer → Check for Updates...**).
 
 ## Android app
 
-The app is in [open-rplayer-mobile](open-rplayer-mobile/README.md) and needs Android 8.0 or newer. It works,
-but is not released yet and has only been tried on one phone (Galaxy S22) and an emulator.
+The app is in [open-rplayer-mobile](open-rplayer-mobile/README.md) and needs Android 8.0 or newer. It is
+in testing on Google Play and not public yet; so far it has been tried on a Galaxy S22 and emulators.
 
 - Plays files, HTTP/HTTPS addresses and videos opened from other apps, with hardware decoding
 - Choose the audio track, subtitles and speed (0.5× to 2×); load an external `.srt` or `.ass`
@@ -116,7 +116,7 @@ secret. **Keep a backup of it:** without it, installed copies cannot be updated 
 
 ## Not done yet
 
-- An Android release to download
+- A public Android release
 - The mini window is drawn by this app, not macOS's Picture-in-Picture, so it does not snap to
   screen corners
 - The Open dialog is not limited to media files
